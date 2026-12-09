@@ -4,7 +4,7 @@
 
 這是我用 CEDAR Logic Simulator 做的同步計數器，會一直循環顯示我的學號 **0136F050**（裡面有一個十六進位的 F）。除了基本的循環顯示，我另外加了 5 個功能：正數／倒數、暫停、重置、跳到指定位置、數字閃爍。整個電路用了 54 個邏輯閘和 5 個 D 型正反器。
 
-▶ 操作示範影片：<https://youtu.be/hltWf2EXA84>
+▶ 操作示範影片：<https://youtu.be/HqsP_KYfOaY>
 
 ![完整電路](docs/circuit/00_full_circuit.jpg)
 
