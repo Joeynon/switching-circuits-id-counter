@@ -58,13 +58,30 @@ CEDAR 沒有七段顯示器，我用 LED 排成「8」字，再自己做十六�
 | `circuit/` | CEDAR 電路檔（10 頁分頁版） |
 | `docs/circuit/` | 每一頁電路的截圖和操作結果 |
 | `docs/figures/` | 方塊圖、狀態圖、時序圖、模擬比較 |
-| `docs/slides/` | 上台報告的簡報（pptx） |
+| `docs/kmap/` | 各布林函數的卡諾圖（K-map），圈法就是電路裡接的乘積項 |
+| `docs/slides/` | 上台報告的簡報（pptx，61 頁，含 7 頁 K-map） |
 | `scripts/design.py` | 接線表和邏輯模擬，驗證每項功能 |
 | `scripts/pages.py` | 每一頁放哪些電路 |
 | `scripts/emit_paged.py`、`build_pages.py` | 由接線表產生 .cdl（`python3 build_pages.py out.cdl`） |
 | `scripts/check_cdl_sim.py` | 直接讀 .cdl 檔做網表模擬，檢查跨頁接線有沒有接對 |
+| `scripts/kmaps.py`、`minimize.py` | 畫出全部 K-map 並標出圈選；用 minimize.py 窮舉檢查每張圖的文字數都是最少（`python3 scripts/kmaps.py`） |
 | `scripts/timing_sim.py` | 假設每個閘延遲 1 單位，估最快能跑多快 |
 | `archive/v1/` | 最早的單頁版（54 個閘、5 項功能）和它的 K-map 化簡腳本 |
+
+## 卡諾圖化簡
+
+每個布林函數都畫了 K-map，圈法和電路裡接的乘積項完全一樣，`scripts/kmaps.py` 會自動檢查文字數是不是最少。
+
+| 圖 | 函數 | 化簡結果 |
+| --- | --- | --- |
+| [次態（D 型）](docs/kmap/kmap_next_D.png) | Q0⁺、Q1⁺、Q2⁺ | 直接寫要 1 + 12 + 17 = 30 個文字 |
+| [次態（翻轉 T）](docs/kmap/kmap_next_T.png) | T0、T1、T2 | T0 = 1、T1 = UP'Q0' + UP·Q0、T2 = UP'Q1'Q0' + UP·Q1·Q0，只要 10 個文字 |
+| [學號數字](docs/kmap/kmap_id.png) | H3～H0 | H3 = AB'C'、H2 = A'BC + AC'、H1 = A'B + H3、H0 = C ⊕ (A+B) |
+| [七段 a～d](docs/kmap/kmap_seg_abcd.png)、[e～g](docs/kmap/kmap_seg_efg.png) | a～g | 35 個乘積項，共用後 28 個 AND |
+| [控制訊號](docs/kmap/kmap_ctrl.png) | CE、BLANK | CE = RUN·(SPD + P1P0)、BLANK = P1·(BLK + RUN') |
+| [撞牆遮罩](docs/kmap/kmap_wall.png) | m1～m7 | m_k = 1 代表本圈進度 u ≥ k |
+
+![翻轉條件 T 的 K-map](docs/kmap/kmap_next_T.png)
 
 ## 設計重點
 
